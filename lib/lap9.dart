@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'student_frame.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:geolocator/geolocator.dart';
@@ -15,6 +16,8 @@ class Clima extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      builder: (context, child) =>
+          StudentFrame(lab: 'Lab 9 · Clima', child: child!),
       theme: ThemeData.dark(),
       home: const WeatherScreen(),
     );
@@ -25,6 +28,7 @@ class Clima extends StatelessWidget {
 class WeatherModel {
   String getWeatherIcon(int code) {
     if (code == 1000) return '☀️';
+    if (code == 1030 || code == 1135 || code == 1147) return '🌫';
     if (code <= 1009) return '☁️';
     if (code <= 1195) return '☔️';
     if (code <= 1225) return '❄️';
@@ -59,7 +63,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
   @override
   void initState() {
     super.initState();
-    initialDataFetch();
+    getCityWeather('Da Nang');
   }
 
   // ================= LOAD DATA =================
@@ -102,17 +106,18 @@ class _WeatherScreenState extends State<WeatherScreen> {
   // ================= SEARCH CITY =================
   Future<void> getCityWeather(String cityName) async {
     if (!isLoading) setState(() => isLoading = true);
-    await getWeatherData('q=$cityName');
+    await getWeatherData(Uri(queryParameters: {'q': cityName.trim()}).query);
   }
 
   // ================= CALL API =================
   Future<void> getWeatherData(String query) async {
     try {
-      var url = Uri.parse('$weatherApiURL?key=$apiKey&$query&aqi=no');
+      final parameters = Uri.splitQueryString(query);
+      final url = Uri.parse(
+        weatherApiURL,
+      ).replace(queryParameters: {'key': apiKey, ...parameters, 'aqi': 'no'});
 
-      final response = await http
-          .get(url)
-          .timeout(const Duration(seconds: 6));
+      final response = await http.get(url).timeout(const Duration(seconds: 6));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
@@ -133,6 +138,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
 
   // ================= UPDATE UI =================
   void updateUI(dynamic data) {
+    if (!mounted) return;
     setState(() {
       isLoading = false;
 
@@ -147,6 +153,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
   }
 
   void updateErrorUI() {
+    if (!mounted) return;
     setState(() {
       isLoading = false;
       cityName = 'Không có dữ liệu';
@@ -164,11 +171,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
           color: Colors.black, // 🚀 nhẹ nhất
         ),
         child: SafeArea(
-          child: isLoading && temperature == 0
-              ? const Center(
-            child: CircularProgressIndicator(color: Colors.white),
-          )
-              : RefreshIndicator(
+          child: RefreshIndicator(
             onRefresh: initialDataFetch,
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
@@ -191,16 +194,16 @@ class _WeatherScreenState extends State<WeatherScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               IconButton(
+                tooltip: 'Thời tiết vị trí hiện tại',
                 onPressed: initialDataFetch,
                 icon: const Icon(Icons.near_me, size: 50),
               ),
               IconButton(
+                tooltip: 'Tìm thành phố',
                 onPressed: () async {
                   var typedName = await Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) => const CityScreen(),
-                    ),
+                    MaterialPageRoute(builder: (context) => const CityScreen()),
                   );
 
                   if (typedName != null && typedName != '') {
@@ -215,20 +218,22 @@ class _WeatherScreenState extends State<WeatherScreen> {
           const SizedBox(height: 100),
 
           // ===== TEMP =====
-          Row(
-            children: [
-              Text(
-                '$temperature°',
-                style: const TextStyle(
-                    fontSize: 80, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                weatherIcon,
-                style: const TextStyle(fontSize: 80),
-              ),
-            ],
-          ),
+          if (isLoading)
+            const Center(child: CircularProgressIndicator(color: Colors.white))
+          else
+            Row(
+              children: [
+                Text(
+                  '$temperature°',
+                  style: const TextStyle(
+                    fontSize: 80,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Text(weatherIcon, style: const TextStyle(fontSize: 80)),
+              ],
+            ),
 
           const SizedBox(height: 50),
 
@@ -236,12 +241,11 @@ class _WeatherScreenState extends State<WeatherScreen> {
           Text(
             "$weatherMessage tại $cityName!",
             textAlign: TextAlign.right,
-            style: const TextStyle(
-                fontSize: 40, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 36),
           const Text(
-            'Minh Nghĩa • 23IT.B138',
+            '$studentName · $studentId',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 14, color: Colors.white70),
           ),
@@ -275,8 +279,11 @@ class _CityScreenState extends State<CityScreen> {
                 alignment: Alignment.topLeft,
                 child: TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Icon(Icons.arrow_back_ios,
-                      size: 40, color: Colors.white),
+                  child: const Icon(
+                    Icons.arrow_back_ios,
+                    size: 40,
+                    color: Colors.white,
+                  ),
                 ),
               ),
 
@@ -287,7 +294,7 @@ class _CityScreenState extends State<CityScreen> {
                 decoration: InputDecoration(
                   filled: true,
                   fillColor: Colors.white,
-                  hintText: 'Nhập thành phố (vd: Hanoi)',
+                  hintText: 'Nhập tên thành phố (vd: Hanoi)',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide.none,
@@ -304,8 +311,10 @@ class _CityScreenState extends State<CityScreen> {
                     Navigator.pop(context, cityName);
                   }
                 },
-                child: const Text('Lấy Thời Tiết',
-                    style: TextStyle(fontSize: 20)),
+                child: const Text(
+                  'Lấy Thời Tiết',
+                  style: TextStyle(fontSize: 20),
+                ),
               ),
             ],
           ),

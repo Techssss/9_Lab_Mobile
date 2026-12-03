@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'student_frame.dart';
 
 void main() {
   runApp(const MiCardApp());
@@ -11,6 +12,8 @@ class MiCardApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      builder: (context, child) =>
+          StudentFrame(lab: 'Lab 2 · Mi Card', child: child!),
       home: Scaffold(
         backgroundColor: Colors.teal,
         body: SafeArea(
@@ -23,12 +26,14 @@ class MiCardApp extends StatelessWidget {
                 child: Icon(Icons.person, size: 60.0, color: Colors.teal),
               ),
               const Text(
-                'Minh Nghĩa',
+                studentName,
+                textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 40.0,
+                  fontSize: 30.0,
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
-                  fontFamily: 'Pacifico', // Cần khai báo font trong pubspec.yaml
+                  fontFamily:
+                      'Pacifico', // Cần khai báo font trong pubspec.yaml
                 ),
               ),
               Text(
@@ -44,17 +49,15 @@ class MiCardApp extends StatelessWidget {
               SizedBox(
                 height: 20.0,
                 width: 150.0,
-                child: Divider(
-                  color: Colors.teal.shade100,
-                ),
+                child: Divider(color: Colors.teal.shade100),
               ),
               Card(
-                margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 25.0),
+                margin: const EdgeInsets.symmetric(
+                  vertical: 10.0,
+                  horizontal: 25.0,
+                ),
                 child: ListTile(
-                  leading: const Icon(
-                    Icons.badge,
-                    color: Colors.teal,
-                  ),
+                  leading: const Icon(Icons.badge, color: Colors.teal),
                   title: Text(
                     '23IT.B138',
                     style: TextStyle(
@@ -66,18 +69,19 @@ class MiCardApp extends StatelessWidget {
                 ),
               ),
               Card(
-                margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 25.0),
+                margin: const EdgeInsets.symmetric(
+                  vertical: 10.0,
+                  horizontal: 25.0,
+                ),
                 child: ListTile(
-                  leading: const Icon(
-                    Icons.school,
-                    color: Colors.teal,
-                  ),
+                  leading: const Icon(Icons.school, color: Colors.teal),
                   title: Text(
                     'Bài tập Flutter: 9 Labs',
                     style: TextStyle(
-                        fontSize: 20.0,
-                        color: Colors.teal.shade900,
-                        fontFamily: 'Source Sans Pro'),
+                      fontSize: 20.0,
+                      color: Colors.teal.shade900,
+                      fontFamily: 'Source Sans Pro',
+                    ),
                   ),
                 ),
               ),

@@ -1,15 +1,28 @@
 import 'package:flutter/material.dart';
+import 'student_frame.dart';
 import 'package:audioplayers/audioplayers.dart'; // Import thư viện
 
 void main() => runApp(const XylophoneApp());
 
-class XylophoneApp extends StatelessWidget {
+class XylophoneApp extends StatefulWidget {
   const XylophoneApp({super.key});
 
-  // Hàm helper để phát âm thanh
-  void playSound(int noteNumber) {
-    final player = AudioPlayer();
-    player.play(AssetSource('note$noteNumber.wav'));
+  @override
+  State<XylophoneApp> createState() => _XylophoneAppState();
+}
+
+class _XylophoneAppState extends State<XylophoneApp> {
+  final player = AudioPlayer();
+
+  @override
+  void dispose() {
+    player.dispose();
+    super.dispose();
+  }
+
+  Future<void> playSound(int noteNumber) async {
+    await player.stop();
+    await player.play(AssetSource('note$noteNumber.wav'));
   }
 
   // Hàm tạo nút bấm để tránh lặp lại code
@@ -18,7 +31,14 @@ class XylophoneApp extends StatelessWidget {
       child: TextButton(
         style: TextButton.styleFrom(backgroundColor: color),
         onPressed: () => playSound(noteNumber),
-        child: const SizedBox.shrink(),
+        child: Text(
+          const ['Đô', 'Rê', 'Mi', 'Fa', 'Sol', 'La', 'Si'][noteNumber - 1],
+          style: const TextStyle(
+            color: Colors.black,
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ),
     );
   }
@@ -26,6 +46,9 @@ class XylophoneApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      builder: (context, child) =>
+          StudentFrame(lab: 'Lab 5 · Xylophone', child: child!),
       home: Scaffold(
         backgroundColor: Colors.black,
         body: SafeArea(

@@ -1,9 +1,9 @@
-# 📱 Bài tập Flutter: 9 Labs — Minh Nghĩa (23IT.B138)
+# 📱 Bài tập Flutter: 9 Labs — Nguyễn Đức Minh Nghĩa (23IT.B138)
 
 Dự án gồm các bài thực hành Lab 1 đến Lab 9 trong chương trình phát triển ứng dụng di động với Flutter.
 
 ## 👤 Thông tin sinh viên
-* **Họ tên:** Minh Nghĩa
+* **Họ tên:** Nguyễn Đức Minh Nghĩa
 * **Mã sinh viên:** 23IT.B138
 
 ---
@@ -67,6 +67,16 @@ flutter test
 
 ## ▶️ Chạy ứng dụng
 
+Cài Flutter, sau đó cài thư viện và chạy menu chọn 9 lab trên Chrome:
+
+```bash
+flutter pub get
+flutter run -d chrome
+```
+
+Mỗi lab hiển thị tên **Nguyễn Đức Minh Nghĩa — 23IT.B138** ở đầu màn hình.
+Có thể mở trực tiếp một lab bằng tham số URL `?lab=1` đến `?lab=9`.
+
 Mỗi bài Lab có file riêng trong `lib/`. Ví dụ, để chạy Lab 9:
 
 ```bash
@@ -74,3 +84,21 @@ flutter run -t lib/lap9.dart
 ```
 
 Thay `lap9.dart` bằng file Lab cần chạy.
+
+## 🎬 Video demo và ảnh chụp
+
+Thư mục `demos/` trên máy chứa 9 thư mục theo lab, mỗi thư mục có video MP4 và ảnh PNG.
+Video ghi toàn bộ màn hình chính 1920 × 1080 khi thao tác ứng dụng trên Chrome.
+Lab 5 có âm thanh hệ thống của 7 phím đàn; các video còn lại không có lời thuyết minh.
+Lab 9 minh họa dữ liệu thời tiết từ WeatherAPI cho Đà Nẵng, Hà Nội và Tokyo.
+Chức năng GPS chưa được kiểm chứng trên điện thoại thật trong lần demo này.
+Các tệp demo được bỏ qua trong Git để tránh đưa video lớn vào source.
+
+Đã chạy đạt 15 bài kiểm thử và build web thành công bằng lệnh:
+
+```bash
+flutter test
+flutter build web --no-tree-shake-icons --no-wasm-dry-run
+```
+
+Tùy chọn `--no-tree-shake-icons` tránh lỗi subset font khi build trong đường dẫn tiếng Việt.

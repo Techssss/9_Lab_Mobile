@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'student_frame.dart';
 import 'dart:math';
 
 // --- CONSTANTS ---
@@ -6,20 +7,19 @@ const kActiveCardColour = Color(0xFF1D1E33);
 const kInactiveCardColour = Color(0xFF111328);
 const kBottomContainerColour = Color(0xFFEB1555);
 
-const kLabelTextStyle =
-TextStyle(fontSize: 16.0, color: Color(0xFF8D8E98));
-const kNumberTextStyle =
-TextStyle(fontSize: 36.0, fontWeight: FontWeight.w900);
-const kLargeButtonTextStyle =
-TextStyle(fontSize: 22.0, fontWeight: FontWeight.bold);
-const kTitleTextStyle =
-TextStyle(fontSize: 32.0, fontWeight: FontWeight.bold);
+const kLabelTextStyle = TextStyle(fontSize: 16.0, color: Color(0xFF8D8E98));
+const kNumberTextStyle = TextStyle(fontSize: 36.0, fontWeight: FontWeight.w900);
+const kLargeButtonTextStyle = TextStyle(
+  fontSize: 22.0,
+  fontWeight: FontWeight.bold,
+);
+const kTitleTextStyle = TextStyle(fontSize: 32.0, fontWeight: FontWeight.bold);
 const kResultTextStyle = TextStyle(
-    color: Color(0xFF24D876),
-    fontSize: 20.0,
-    fontWeight: FontWeight.bold);
-const kBMITextStyle =
-TextStyle(fontSize: 60.0, fontWeight: FontWeight.bold);
+  color: Color(0xFF24D876),
+  fontSize: 20.0,
+  fontWeight: FontWeight.bold,
+);
+const kBMITextStyle = TextStyle(fontSize: 60.0, fontWeight: FontWeight.bold);
 const kBodyTextStyle = TextStyle(fontSize: 18.0);
 
 enum Gender { male, female }
@@ -33,6 +33,8 @@ class BMICalculator extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      builder: (context, child) =>
+          StudentFrame(lab: 'Lab 8 · BMI Calculator', child: child!),
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: const Color(0xFF0A0E21),
       ),
@@ -192,11 +194,12 @@ class ResultsPage extends StatelessWidget {
   final String result;
   final String interpretation;
 
-  const ResultsPage(
-      {super.key,
-        required this.bmi,
-        required this.result,
-        required this.interpretation});
+  const ResultsPage({
+    super.key,
+    required this.bmi,
+    required this.result,
+    required this.interpretation,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -206,9 +209,7 @@ class ResultsPage extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              child: Center(
-                  child:
-                  Text('Your Result', style: kTitleTextStyle)),
+              child: Center(child: Text('Your Result', style: kTitleTextStyle)),
             ),
             Expanded(
               flex: 4,
@@ -238,11 +239,10 @@ class ResultsPage extends StatelessWidget {
                 width: double.infinity,
                 color: kBottomContainerColour,
                 child: const Center(
-                  child: Text('RE-CALCULATE',
-                      style: kLargeButtonTextStyle),
+                  child: Text('RE-CALCULATE', style: kLargeButtonTextStyle),
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),
@@ -283,22 +283,24 @@ class ReusableCard extends StatelessWidget {
   final Widget child;
   final VoidCallback? onTap;
 
-  const ReusableCard(
-      {super.key, required this.colour, required this.child, this.onTap});
+  const ReusableCard({
+    super.key,
+    required this.colour,
+    required this.child,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          margin: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: colour,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: child,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: colour,
+          borderRadius: BorderRadius.circular(10),
         ),
+        child: child,
       ),
     );
   }
@@ -327,8 +329,11 @@ class RoundIconButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onPressed;
 
-  const RoundIconButton(
-      {super.key, required this.icon, required this.onPressed});
+  const RoundIconButton({
+    super.key,
+    required this.icon,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -1,10 +1,23 @@
 import 'package:flutter/material.dart';
+import 'student_frame.dart';
 import 'dart:math';
 
 void main() {
-  runApp(const MaterialApp(
-    home: BallPage(),
-  ));
+  runApp(const MagicBallApp());
+}
+
+class MagicBallApp extends StatelessWidget {
+  const MagicBallApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      builder: (context, child) =>
+          StudentFrame(lab: 'Lab 4 · Magic 8 Ball', child: child!),
+      home: const BallPage(),
+    );
+  }
 }
 
 class BallPage extends StatelessWidget {
@@ -40,7 +53,10 @@ class _BallState extends State<Ball> {
             ballNumber = Random().nextInt(5) + 1; // Có 5 ảnh ball1-ball5
           });
         },
-        child: Image.asset('images/ball$ballNumber.png'),
+        child: Image.asset(
+          'images/ball$ballNumber.png',
+          semanticLabel: 'Hỏi quả cầu',
+        ),
       ),
     );
   }

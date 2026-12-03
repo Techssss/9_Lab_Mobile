@@ -1,13 +1,23 @@
 import 'package:flutter/material.dart';
+import 'student_frame.dart';
 import 'dart:math'; // Cần thiết để dùng hàm Random
 
 void main() {
-  runApp(const MaterialApp(
-    home: Scaffold(
-      backgroundColor: Colors.red,
-      body: DicePage(),
-    ),
-  ));
+  runApp(const DiceApp());
+}
+
+class DiceApp extends StatelessWidget {
+  const DiceApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      builder: (context, child) =>
+          StudentFrame(lab: 'Lab 3 · Dicee', child: child!),
+      home: const Scaffold(backgroundColor: Colors.red, body: DicePage()),
+    );
+  }
 }
 
 class DicePage extends StatefulWidget {
@@ -35,13 +45,19 @@ class _DicePageState extends State<DicePage> {
           Expanded(
             child: TextButton(
               onPressed: changeDice,
-              child: Image.asset('images/dice$leftDiceNumber.png'),
+              child: Image.asset(
+                'images/dice$leftDiceNumber.png',
+                semanticLabel: 'Xúc xắc trái $leftDiceNumber',
+              ),
             ),
           ),
           Expanded(
             child: TextButton(
               onPressed: changeDice,
-              child: Image.asset('images/dice$rightDiceNumber.png'),
+              child: Image.asset(
+                'images/dice$rightDiceNumber.png',
+                semanticLabel: 'Xúc xắc phải $rightDiceNumber',
+              ),
             ),
           ),
         ],

@@ -2,14 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:test_app/lap2.dart';
 
-
 void main() {
   testWidgets('MiCardApp UI Test', (WidgetTester tester) async {
     // Build app
     await tester.pumpWidget(const MiCardApp());
 
     // Kiểm tra thông tin sinh viên
-    expect(find.text('Minh Nghĩa'), findsOneWidget);
+    expect(find.text('Nguyễn Đức Minh Nghĩa'), findsOneWidget);
     expect(find.text('23IT.B138'), findsOneWidget);
 
     // Kiểm tra nghề nghiệp

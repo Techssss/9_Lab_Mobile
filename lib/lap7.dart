@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'student_frame.dart';
 
 void main() => runApp(const Destini());
 
@@ -7,6 +8,9 @@ class Destini extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      builder: (context, child) =>
+          StudentFrame(lab: 'Lab 7 · Destini', child: child!),
       theme: ThemeData.dark(),
       home: const StoryPage(),
     );
@@ -40,7 +44,10 @@ class _StoryPageState extends State<StoryPage> {
                 child: Center(
                   child: Text(
                     storyBrain.getStory(),
-                    style: const TextStyle(fontSize: 22.0, fontFamily: 'Georgia'),
+                    style: const TextStyle(
+                      fontSize: 22.0,
+                      fontFamily: 'Georgia',
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -54,7 +61,9 @@ class _StoryPageState extends State<StoryPage> {
                       storyBrain.nextStory(1);
                     });
                   },
-                  style: TextButton.styleFrom(backgroundColor: Colors.redAccent),
+                  style: TextButton.styleFrom(
+                    backgroundColor: Colors.redAccent,
+                  ),
                   child: Text(
                     storyBrain.getChoice1(),
                     style: const TextStyle(color: Colors.white, fontSize: 18.0),
@@ -73,10 +82,15 @@ class _StoryPageState extends State<StoryPage> {
                         storyBrain.nextStory(2);
                       });
                     },
-                    style: TextButton.styleFrom(backgroundColor: Colors.blueAccent),
+                    style: TextButton.styleFrom(
+                      backgroundColor: Colors.blueAccent,
+                    ),
                     child: Text(
                       storyBrain.getChoice2(),
-                      style: const TextStyle(color: Colors.white, fontSize: 18.0),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 18.0,
+                      ),
                     ),
                   ),
                 ),
@@ -89,13 +103,16 @@ class _StoryPageState extends State<StoryPage> {
   }
 }
 
-
 class Story {
   String storyTitle;
   String choice1;
   String choice2;
 
-  Story({required this.storyTitle, required this.choice1, required this.choice2});
+  Story({
+    required this.storyTitle,
+    required this.choice1,
+    required this.choice2,
+  });
 }
 
 class StoryBrain {
@@ -104,34 +121,45 @@ class StoryBrain {
   List<Story> _storyData = [
     // Index 0: Khởi đầu
     Story(
-        storyTitle: 'Bạn đang lái xe trên một con đường vắng thì xe bị hỏng. Một người lạ ghé qua đề nghị cho bạn đi nhờ. Bạn có đi không?',
-        choice1: 'Tôi sẽ đồng ý. Cảm ơn ông!',
-        choice2: 'Tốt hơn là tôi nên tự sửa xe.'),
+      storyTitle:
+          'Bạn đang lái xe trên một con đường vắng thì xe bị hỏng. Một người lạ ghé qua đề nghị cho bạn đi nhờ. Bạn có đi không?',
+      choice1: 'Tôi sẽ đồng ý. Cảm ơn ông!',
+      choice2: 'Tốt hơn là tôi nên tự sửa xe.',
+    ),
     // Index 1
     Story(
-        storyTitle: 'Người lạ mỉm cười và hỏi: "Bạn có sợ bóng tối không?".',
-        choice1: 'Tôi không sợ gì cả.',
-        choice2: 'Thực ra là có, ông định làm gì?'),
+      storyTitle: 'Người lạ mỉm cười và hỏi: "Bạn có sợ bóng tối không?".',
+      choice1: 'Tôi không sợ gì cả.',
+      choice2: 'Thực ra là có, ông định làm gì?',
+    ),
     // Index 2
     Story(
-        storyTitle: 'Trong lúc bạn đang sửa xe, một luồng sáng kỳ lạ xuất hiện từ trên trời. Bạn định làm gì?',
-        choice1: 'Chạy vào rừng lẩn trốn.',
-        choice2: 'Đứng lại quan sát luồng sáng.'),
+      storyTitle:
+          'Trong lúc bạn đang sửa xe, một luồng sáng kỳ lạ xuất hiện từ trên trời. Bạn định làm gì?',
+      choice1: 'Chạy vào rừng lẩn trốn.',
+      choice2: 'Đứng lại quan sát luồng sáng.',
+    ),
     // Index 3 (Kết thúc 1)
     Story(
-        storyTitle: 'Hóa ra người lạ là một phù thủy tốt bụng. Ông ấy dùng phép thuật đưa bạn về nhà an toàn. KẾT THÚC CÓ HẬU.',
-        choice1: 'Chơi lại',
-        choice2: ''),
+      storyTitle:
+          'Hóa ra người lạ là một phù thủy tốt bụng. Ông ấy dùng phép thuật đưa bạn về nhà an toàn. KẾT THÚC CÓ HẬU.',
+      choice1: 'Chơi lại',
+      choice2: '',
+    ),
     // Index 4 (Kết thúc 2)
     Story(
-        storyTitle: 'Bạn bị lạc trong rừng sâu và không bao giờ tìm thấy đường ra. KẾT THÚC BUỒN.',
-        choice1: 'Chơi lại',
-        choice2: ''),
+      storyTitle:
+          'Bạn bị lạc trong rừng sâu và không bao giờ tìm thấy đường ra. KẾT THÚC BUỒN.',
+      choice1: 'Chơi lại',
+      choice2: '',
+    ),
     // Index 5 (Kết thúc 3)
     Story(
-        storyTitle: 'Luồng sáng đó là phi thuyền của người ngoài hành tinh. Bạn đã được chọn để đi du hành vũ trụ! KẾT THÚC BẤT NGỜ.',
-        choice1: 'Chơi lại',
-        choice2: ''),
+      storyTitle:
+          'Luồng sáng đó là phi thuyền của người ngoài hành tinh. Bạn đã được chọn để đi du hành vũ trụ! KẾT THÚC BẤT NGỜ.',
+      choice1: 'Chơi lại',
+      choice2: '',
+    ),
   ];
 
   String getStory() => _storyData[_storyNumber].storyTitle;

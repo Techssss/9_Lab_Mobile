@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'student_frame.dart';
 
 void main() {
   runApp(const IAmRichApp());
@@ -11,6 +12,8 @@ class IAmRichApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      builder: (context, child) =>
+          StudentFrame(lab: 'Lab 1 · I Am Rich', child: child!),
       home: Scaffold(
         // Bỏ AppBar để ảnh và chữ chiếm trọn không gian
         body: Stack(
